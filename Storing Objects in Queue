@@ -1,0 +1,32 @@
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+ 		String[] name = {"Vignesh","Dinesh","Arjun","Pavan"};
+		int[] age = {0,100,45,10};
+		String[] flag = {"red","yellow","blue","green"};
+		Queue<Cricketer> q = new LinkedList<>();
+		for(int i=0;i<name.length;i++){
+		    q.add(new Cricketer(name[i],age[i],flag[i]));
+		}
+		//System.out.println(q.peek().name);
+		for(Cricketer t:q){
+		    System.out.println(t.name+" "+t.age+" "+t.flag);
+		}
+		
+	}
+}
+class Cricketer{
+    String name;
+    int age;
+    String flag;
+    Cricketer(String name,int age,String flag){
+        this.name = name;
+        this.age = age;
+        this.flag = flag;
+    }
+}
