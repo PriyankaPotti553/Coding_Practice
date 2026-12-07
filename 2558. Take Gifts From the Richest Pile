@@ -1,0 +1,17 @@
+class Solution {
+    public long pickGifts(int[] gifts, int k) {
+        PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+        long ans = 0;
+        for(int i=0;i<gifts.length;i++){
+            pq.add(gifts[i]);
+        }
+        for(int j=0;j<k;j++){
+            int p = (int) Math.sqrt(pq.poll());
+            pq.add(p);
+        }
+        for(int i:pq){
+            ans+=i;
+        }
+        return ans;
+    }
+}
